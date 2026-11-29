@@ -241,6 +241,9 @@ def summarize_turn(collector: Collector, events: list, mark: int, turn: int, t0:
                            "latency_s": round(r["end"] - r["start"], 3) if r.get("end") else None,
                            "error": r.get("error")} for r in leaves],
             "llm_groups": group_llms(inner_llms),
+            "relevance_gate": [{k: g.get(k) for k in ("arm", "model", "threshold", "docs_in", "docs_kept",
+                                                      "docs_dropped", "errors", "input_tokens", "cost_usd",
+                                                      "scores", "wall_s")} for g in collector.in_tool(t, "gate")],
             "kept_docs": parse_formatted_docs(t.get("output")),
             "output_chars": len(t.get("output") or ""),
             "output": t.get("output"),
@@ -249,6 +252,8 @@ def summarize_turn(collector: Collector, events: list, mark: int, turn: int, t0:
     embed_cost = sum(len(r["query"] or "") / 4 for t in tools for r in t["retrieved"]
                      if "vector" in (r["retriever"] or "").lower()) * EMBEDDING_PRICES["text-embedding-3-large"] / 1e6
     llm_cost = sum(r.get("cost_usd") or 0 for r in llm_runs)
+    gate_runs = collector.turn_runs(turn, "gate")
+    gate_cost = sum(r.get("cost_usd") or 0 for r in gate_runs)
     unknown = sorted({r.get("model") or "?" for r in llm_runs if r.get("cost_usd") is None and not r.get("error")})
     return {
         "turn": turn,
@@ -267,7 +272,8 @@ def summarize_turn(collector: Collector, events: list, mark: int, turn: int, t0:
         "llm_calls": llms,
         "tool_calls": tools,
         "n_embedding_queries": n_embed,
-        "cost_usd": round(llm_cost + embed_cost, 6),
+        "gate_cost_usd": round(gate_cost, 7),
+        "cost_usd": round(llm_cost + embed_cost + gate_cost, 6),
         "unpriced_models": unknown,
     }
 

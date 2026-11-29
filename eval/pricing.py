@@ -21,6 +21,16 @@ LONG_PROMPT_PRICES = {
     "claude-haiku-5-5": (100_000, (0.50, 0.625, 0.05, 2.50)),
 }
 EMBEDDING_PRICES = {"text-embedding-3-large": 0.13}
+# Decision models (OpenRouter Decisions API): input tokens only, output is free. Checked 2026-11-30 on
+# https://openrouter.ai/typesafe/jev-1.14 and https://docs.typesafe.ai/models ($0.042 per million input tokens).
+DECISION_PRICES = {"typesafe/jev-1.14": 0.042}
+# The Message Batches API bills every token type at half the list price (eval/bench/batch.py).
+BATCH_DISCOUNT = 0.5
+
+
+def decision_cost_usd(model: str | None, input_tokens: int) -> float | None:
+    key = next((m for m in DECISION_PRICES if model and (model == m or model.startswith(m + "-"))), None)
+    return None if key is None else input_tokens * DECISION_PRICES[key] / 1e6
 
 
 def canonical_model(name: str | None) -> str | None:

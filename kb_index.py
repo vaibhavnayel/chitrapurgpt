@@ -7,6 +7,7 @@ so a search can be limited to the user's (documents(kb_ids), fuzzy_retriever(kb_
 from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 
@@ -16,7 +17,7 @@ import kb
 from retrievers import FuzzyMatchRetriever, fuzzy_cache_entry
 
 logger = logging.getLogger(__name__)
-FUZZY_K = 5
+FUZZY_K = int(os.environ.get("CGPT_FUZZY_K") or 5)  # fuzzy matches per search query
 
 
 class KnowledgeIndex:

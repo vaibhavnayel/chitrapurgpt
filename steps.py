@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import re
 import weakref
 from collections import defaultdict
@@ -29,6 +30,7 @@ from pydantic import BaseModel, Field
 import kb
 import kb_index
 import models
+import relevance_gate
 import retrievers
 import uploads
 from retrievers import HybridRetriever, deduplicate_docs, format_docs
@@ -41,11 +43,17 @@ if not kb_index.INDEX.loaded:
 vector_db = retrievers.load_vector_store()
 
 
+# Retrieval breadth per search query (defaults: the original 5 + 5 of 15; fuzzy k is kb_index.FUZZY_K and the
+# chunk extras vector_store.CHUNK_EXTRA, also env settings: CGPT_FUZZY_K, CGPT_CHUNK_EXTRA).
+VECTOR_K = int(os.environ.get("CGPT_VECTOR_K") or 5)
+VECTOR_FETCH_K = int(os.environ.get("CGPT_VECTOR_FETCH_K") or 15)
+
+
 def search_retriever(kb_ids: list[str] | None = None) -> HybridRetriever:
     """Fuzzy + vector retrieval over the given knowledge bases. When they include every knowledge base that has
     articles (e.g. a Sunbeam user while Sunbeam is the only one), neither half is filtered: the search is exactly
     the unfiltered one."""
-    search_kwargs = {"k": 5, "fetch_k": 15}
+    search_kwargs = {"k": VECTOR_K, "fetch_k": VECTOR_FETCH_K}
     if not kb_index.INDEX.covers_all(kb_ids):
         search_kwargs["filter"] = {"kb_id": list(kb_ids)}
     return HybridRetriever(fuzzy_retriever=kb_index.INDEX.fuzzy_retriever(kb_ids),
@@ -230,8 +238,37 @@ def reader_llm():
     return models.reader_llm().with_structured_output(RelevantPassages, method="json_schema").with_retry()
 
 
+def _thread_id() -> str | None:
+    try:
+        return getattr(cl.context.session, "thread_id", None)
+    except Exception:  # noqa: BLE001  (no Chainlit context: scripts, tests)
+        return None
+
+
+async def relevance_gate_docs(docs: list[Document], query: str) -> list[Document]:
+    """The relevance gate (relevance_gate.py): drop the docs Jev says can't help answer `query`, before anyone
+    reads them. Off by default, and in the A/B test's control arm: then the docs are returned as they are."""
+    result = await relevance_gate.filter_docs(docs, query, thread_id=_thread_id())
+    if result.arm == relevance_gate.OFF:
+        return docs
+    info = result.summary(len(docs))
+    try:
+        step = cl.context.current_step
+        if step is not None:
+            step.metadata = {**(step.metadata or {}), "cgpt_relevance": info}
+    except Exception:  # noqa: BLE001
+        pass
+    try:  # for the eval harness (eval/instrument.py records it); a no-op outside a LangChain run
+        from langchain_core.callbacks.manager import adispatch_custom_event
+        await adispatch_custom_event("cgpt_relevance_gate", info)
+    except Exception:  # noqa: BLE001
+        pass
+    return result.docs
+
+
 @cl.step(name="document analysis")
 async def contextualize_docs(docs: list[Document], query: str) -> list[Document]:
+    docs = await relevance_gate_docs(docs, query)
     prompt = READER_PROMPT.replace("{query}", query)
     llm = reader_llm()
 
@@ -442,7 +479,11 @@ async def respond(history: list[BaseMessage], message: cl.Message) -> list[BaseM
         await cl.Message(content=note, metadata=dict(UPLOAD_NOTE)).send()
     human = HumanMessage(content=content, id=message.id)
     mode_name = answer_mode(message)
-    answer = AnswerStream(metadata={"cgpt_answer_mode": mode_name})
+    metadata = {"cgpt_answer_mode": mode_name}
+    gate_arm = relevance_gate.arm(_thread_id())
+    if gate_arm != relevance_gate.OFF:  # the A/B arm of this chat, for analysing the test from saved answers
+        metadata["cgpt_relevance_arm"] = gate_arm
+    answer = AnswerStream(metadata=metadata)
     state = None
     try:
         async for mode, data in get_agent(mode_name).astream(
@@ -451,7 +492,8 @@ async def respond(history: list[BaseMessage], message: cl.Message) -> list[BaseM
                 config={"run_name": "ChitrapurGPT turn", "recursion_limit": 60,
                         "tags": [f"answer_mode:{mode_name}"],
                         "metadata": {"thread_id": getattr(cl.context.session, "thread_id", None),
-                                     "answer_mode": mode_name}}):
+                                     "answer_mode": mode_name, **({"relevance_arm": gate_arm}
+                                                                  if gate_arm != relevance_gate.OFF else {})}}):
             if mode == "messages":
                 chunk, meta = data
                 if meta.get("langgraph_node") == "model":

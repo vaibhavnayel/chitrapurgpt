@@ -732,3 +732,31 @@ Full description in `docs/INGEST.md`. What changed for the agent:
   description, except when they search Sunbeam alone; then the prompt is byte-identical to before.
 - **The worker** runs in the web process (`@cl.on_app_startup` → `ingest.jobs.start_worker()`); its LLM calls use
   the Anthropic SDK directly, not LangChain, and aren't traced to LangSmith (each job records its own cost).
+
+## 17. Relevance gate before the readers (Jev; off by default)
+
+`relevance_gate.py`, called at the top of `steps.contextualize_docs`. With `CGPT_RELEVANCE_GATE=jev`, every
+deduplicated doc of a search is sent with the search's research query (the same query the readers get) to Jev
+(`typesafe/jev-1.14`, OpenRouter's Decisions API, `POST /api/alpha/decisions`), one request per doc, all in parallel
+under a process-wide cap. The request's `state` is `{user_question, article: {title, source, published_date,
+summary, text}}` and it asks one Noul: "Does `article` state information usable in a direct answer to
+`user_question`?". Docs scoring under `CGPT_RELEVANCE_THRESHOLD` (0.08) aren't read. Design points:
+- **One request per doc**, not one request with a question per doc: a search's ~60 docs are ~150k tokens, over Jev's
+  64k per-request limit, and Jev's accuracy falls as the state fills with unrelated text. The cost is the same
+  either way (tokens are billed once per request).
+- **The whole article**, not its first part: sending the first 4,000 characters cut Jev's cost by 45% but lost
+  relevant articles (recall 93% at 0.05), so the trade isn't worth it. The longest articles (~36k characters,
+  ~15k tokens) fit the 32k per-question limit.
+- **The research query**, not the generated sub-queries: it's what the reader is asked about.
+- **Fail-open**: errors, timeouts (4 s, one retry), 429/5xx and the 8 s deadline all mean "read it".
+- **A/B**: `CGPT_RELEVANCE_AB` assigns chats to the gate or control arm by a hash of the thread id; answers carry
+  `cgpt_relevance_arm`, the "document analysis" step `cgpt_relevance` (scores, counts, tokens, cost).
+- **The readers stay** as the second line: they still drop "no relevant information" docs, and they write the
+  passages the agent sees.
+
+Measured on the QA benchmark (eval/README.md "QA benchmark", PR description): at 0.08 the gate kept every relevant
+doc of 2,522 labelled (query, doc) pairs and all 233 gold articles, and skipped 61% of reads on those searches (35%
+on real users' questions, which are broader). On the searches the agent itself wrote (20 questions, 42 searches) it
+skipped 34% of reads, but checking costs about a fifth of reading, so reading spend per search fell only 8% (13% for
+benchmark questions, 3% for real ones) and cost per question 4%. Haiku 5.5 at `medium` effort is already cheap to
+read with; the gate pays off only where most retrieved docs are irrelevant, or if readers become dearer.

@@ -18,7 +18,7 @@ from chainlit.emitter import BaseChainlitEmitter
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.tracers.context import register_configure_hook
 
-from pricing import canonical_model, cost_usd
+from pricing import canonical_model, cost_usd, decision_cost_usd
 
 _collector_var: contextvars.ContextVar = contextvars.ContextVar("cgpt_eval_collector", default=None)
 register_configure_hook(_collector_var, inheritable=True)
@@ -224,6 +224,19 @@ class Collector(BaseCallbackHandler):
 
     def on_retriever_error(self, error, *, run_id, **kwargs):
         self._error(error, run_id)
+
+    # ---- custom events: the relevance gate (steps.relevance_gate_docs) ----
+    def on_custom_event(self, name, data, *, run_id, tags=None, metadata=None, **kwargs):
+        if name != "cgpt_relevance_gate" or not isinstance(data, dict):
+            return
+        import uuid
+        rid = str(uuid.uuid4())
+        self._start(rid, run_id, "gate", name, **{k: data.get(k) for k in (
+            "arm", "model", "threshold", "docs_in", "docs_kept", "docs_dropped", "errors", "input_tokens",
+            "scores", "wall_s")})
+        priced = decision_cost_usd(data.get("model"), int(data.get("input_tokens") or 0))
+        self._end(rid, cost_usd=priced if priced is not None else data.get("cost_usd"),
+                  reported_cost_usd=data.get("cost_usd"))
 
     # ---- queries over the recorded runs ----
     def ancestor(self, run: dict, kind: str) -> dict | None:

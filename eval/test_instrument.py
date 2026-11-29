@@ -134,3 +134,29 @@ def test_parse_formatted_docs_matches_retrievers_format_docs():
     parsed = parse_formatted_docs(format_docs(docs))
     assert [(p["title"], p["source"], p["start_page"], p["float_pages"]) for p in parsed] == [
         ("T1", "S.txt", 3, False), ("T2", "S2.txt", 5.0, True)]
+
+
+def test_relevance_gate_events_are_attributed_to_the_tool_and_priced():
+    """steps.relevance_gate_docs dispatches a custom event inside the search tool; the Collector records it with
+    the tool, priced from its input tokens (pricing.DECISION_PRICES)."""
+    from langchain_core.callbacks.manager import adispatch_custom_event
+
+    @tool
+    async def search(q: str) -> str:
+        """search"""
+        await adispatch_custom_event("cgpt_relevance_gate", {
+            "arm": "jev", "model": "typesafe/jev-1.14", "threshold": 0.05, "docs_in": 3, "docs_kept": 1,
+            "docs_dropped": 2, "errors": 0, "input_tokens": 1_000_000, "cost_usd": 0.04, "scores": [0.9, 0.01, 0.0]})
+        return "out"
+
+    collector = Collector()
+
+    async def go():
+        with collecting(collector):
+            await search.ainvoke({"q": "x"})
+
+    asyncio.run(go())
+    (tool_run,) = collector.turn_runs(0, "tool")
+    (gate,) = collector.in_tool(tool_run, "gate")
+    assert (gate["docs_in"], gate["docs_dropped"], gate["arm"]) == (3, 2, "jev")
+    assert abs(gate["cost_usd"] - 0.042) < 1e-12 and gate["reported_cost_usd"] == 0.04

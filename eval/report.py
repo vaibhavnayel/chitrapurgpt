@@ -159,6 +159,9 @@ def turn_metrics(rec: dict) -> list[dict]:
             "answer_chars": len(t.get("answer") or ""),
             "is_command": "command_output" in (t.get("answer_tags") or []),
             "llm_calls": t.get("llm_calls") or [],
+            "gate_calls": [g for tc in tools for g in tc.get("relevance_gate") or []],
+            "gate_dropped_per_call": [sum(g.get("docs_dropped") or 0 for g in tc.get("relevance_gate") or [])
+                                      for tc in tools],
             "cit": analyze_citations(t.get("answer") or "", seen),
         }
         rows.append(row)
@@ -177,6 +180,11 @@ def summarize(recs: list[dict]) -> dict:
             for f in ("input_tokens", "output_tokens", "cache_read", "reasoning_tokens"):
                 k[f] += c.get(f) or 0
             k["cost_millicents"] += round((c.get("cost_usd") or 0) * 1e5)
+        for g in m["gate_calls"]:
+            k = by_model[g.get("model") or "relevance gate"]
+            k["calls"] += g.get("docs_in") or 0  # one Decisions request per document checked
+            k["input_tokens"] += g.get("input_tokens") or 0
+            k["cost_millicents"] += round((g.get("cost_usd") or 0) * 1e5)
     qlat = [r["latency_s"] for r in recs if not all(m["is_command"] for m in turn_metrics(r))]
     qcost = [r["cost_usd"] for r in recs if not all(m["is_command"] for m in turn_metrics(r))]
     calls = [x for m in llm_turns for x in m["queries_per_call"]]
@@ -189,7 +197,8 @@ def summarize(recs: list[dict]) -> dict:
         "visible_turn": {"p50": q([m["visible_s"] for m in llm_turns], .5), "p90": q([m["visible_s"] for m in llm_turns], .9)},
         "cost_q": {"mean": statistics.mean(qcost) if qcost else None, "p50": q(qcost, .5), "p90": q(qcost, .9),
                    "max": max(qcost, default=None), "total": sum(qcost)},
-        "by_model": {k: dict(v, cost_usd=v["cost_millicents"] / 1e5) for k, v in by_model.items()},
+        "by_model": {k: {**{f: 0 for f in ("calls", "input_tokens", "output_tokens", "cache_read", "reasoning_tokens")},
+                         **v, "cost_usd": v["cost_millicents"] / 1e5} for k, v in by_model.items()},
         "tool_calls_per_turn": {"mean": statistics.mean([m["n_tool_calls"] for m in llm_turns]) if llm_turns else None,
                                 "max": max((m["n_tool_calls"] for m in llm_turns), default=None),
                                 "zero": sum(1 for m in llm_turns if not m["n_tool_calls"])},
@@ -200,6 +209,7 @@ def summarize(recs: list[dict]) -> dict:
             "unique_mean": statistics.mean(flat("unique_per_call")) if calls else None,
             "kept_mean": statistics.mean(flat("kept_per_call")) if calls else None,
             "dup_kept_total": sum(flat("dup_kept_per_call")),
+            "gate_dropped_mean": statistics.mean(flat("gate_dropped_per_call")) if calls else None,
             "latency_p50": q(flat("tool_latency"), .5), "latency_p90": q(flat("tool_latency"), .9),
             "retrieval_p50": q(flat("retrieval_wall"), .5), "reader_wall_p50": q(flat("reader_wall"), .5),
         },
@@ -239,7 +249,8 @@ def print_summary(name: str, s: dict) -> None:
     print(f"- search calls per LLM turn: mean {fmt(t['mean'], 2)}, max {t['max']}, turns with none {t['zero']}")
     p = s["per_search_call"]
     print(f"- per search call ({p['calls']}): {fmt(p['queries_mean'])} queries, {fmt(p['retrieved_mean'])} docs retrieved,"
-          f" {fmt(p['unique_mean'])} unique, {fmt(p['kept_mean'])} kept after reading; duplicate articles kept: {p['dup_kept_total']}")
+          f" {fmt(p['unique_mean'])} unique, {fmt(p['gate_dropped_mean'])} dropped by the relevance gate,"
+          f" {fmt(p['kept_mean'])} kept after reading; duplicate articles kept: {p['dup_kept_total']}")
     print(f"  - search latency p50 {fmt(p['latency_p50'])}s / p90 {fmt(p['latency_p90'])}s; retrieval p50 {fmt(p['retrieval_p50'])}s; reading p50 {fmt(p['reader_wall_p50'])}s")
     print(f"- reader calls {s['reader_calls']}, reader errors {s['reader_errors']}")
     print(f"- <final_answer> tags present: {s['final_answer_tags']}; streamed text == saved: {s['streamed_equals_saved']}")
