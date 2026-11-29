@@ -87,7 +87,7 @@ CREATE INDEX IF NOT EXISTS {CHUNK_TABLE}_embedding_hnsw ON {CHUNK_TABLE} USING h
     WITH (m = 32, ef_construction = 200);
 """
 # Each search adds up to CHUNK_EXTRA articles found through their chunks, looking at the CHUNK_FETCH nearest chunks.
-CHUNK_EXTRA = 2
+CHUNK_EXTRA = int(os.environ.get("CGPT_CHUNK_EXTRA") or 2)
 CHUNK_FETCH = 60
 
 

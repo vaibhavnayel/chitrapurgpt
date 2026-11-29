@@ -1,0 +1,1704 @@
+{
+ "version": "v1",
+ "seed": 20261130,
+ "generator": "claude-sonnet-5-5",
+ "checker": "claude-haiku-5-5",
+ "n": 127,
+ "data_file": "$CGPT_BENCH_DIR/benchmark_v1.jsonl",
+ "sha256": "157b384d2d4af735ec2398d65c4f855b9f1bca459b260c27e57ce013940695ba",
+ "counts": {
+  "type": {
+   "fact": 52,
+   "number_date": 16,
+   "needle": 18,
+   "name_variant": 12,
+   "false_premise": 12,
+   "followup": 5,
+   "multi": 12
+  },
+  "kb": {
+   "sunbeam": 113,
+   "youtube": 6,
+   "scm-website": 8
+  },
+  "decade": {
+   "1950s": 17,
+   "1960s": 15,
+   "1970s": 11,
+   "1990s": 18,
+   "2000s": 20,
+   "2010s": 17,
+   "2020s": 15
+  },
+  "length": {
+   "medium": 52,
+   "long": 32,
+   "short": 43
+  }
+ },
+ "items": [
+  {
+   "id": "v1-000",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "c5e09d8d3a63",
+   "gold_article_sha12": [
+    "28cffd6734af"
+   ]
+  },
+  {
+   "id": "v1-001",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "9fc7af6de4c6",
+   "gold_article_sha12": [
+    "05c00c00d097"
+   ]
+  },
+  {
+   "id": "v1-002",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "dc6935e85c48",
+   "gold_article_sha12": [
+    "e50927aaf0e1"
+   ]
+  },
+  {
+   "id": "v1-003",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "54c0ffde535b",
+   "gold_article_sha12": [
+    "c275e20f0191"
+   ]
+  },
+  {
+   "id": "v1-004",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "ececf26af5db",
+   "gold_article_sha12": [
+    "6b8a4146854b"
+   ]
+  },
+  {
+   "id": "v1-005",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "62e2707dba92",
+   "gold_article_sha12": [
+    "4a268fc0c2a8"
+   ]
+  },
+  {
+   "id": "v1-006",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "61c512247c4c",
+   "gold_article_sha12": [
+    "106e43954c92"
+   ]
+  },
+  {
+   "id": "v1-007",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f647fc55f1c7",
+   "gold_article_sha12": [
+    "f5bf3a078247"
+   ]
+  },
+  {
+   "id": "v1-009",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4ce767618fb4",
+   "gold_article_sha12": [
+    "8d95eb0ff1cb"
+   ]
+  },
+  {
+   "id": "v1-010",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f975ad7a29fd",
+   "gold_article_sha12": [
+    "34ffc58e5284"
+   ]
+  },
+  {
+   "id": "v1-011",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "d4390242688a",
+   "gold_article_sha12": [
+    "4de5cfad95fa"
+   ]
+  },
+  {
+   "id": "v1-012",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "eace406cc4fd",
+   "gold_article_sha12": [
+    "6babbe46843b"
+   ]
+  },
+  {
+   "id": "v1-013",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "bd49cec64eb0",
+   "gold_article_sha12": [
+    "206852d548c9"
+   ]
+  },
+  {
+   "id": "v1-014",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "a20c425e596b",
+   "gold_article_sha12": [
+    "8c126cc77cb0"
+   ]
+  },
+  {
+   "id": "v1-015",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "2d3f70b59790",
+   "gold_article_sha12": [
+    "2847eba8e00c"
+   ]
+  },
+  {
+   "id": "v1-016",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "2443bae81f13",
+   "gold_article_sha12": [
+    "068a17f0dc40"
+   ]
+  },
+  {
+   "id": "v1-017",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "d7f9ef4e63c3",
+   "gold_article_sha12": [
+    "36f41225cf90"
+   ]
+  },
+  {
+   "id": "v1-018",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "8a1f51cef0b1",
+   "gold_article_sha12": [
+    "d2e48b209ef7"
+   ]
+  },
+  {
+   "id": "v1-019",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "25a7221fabf2",
+   "gold_article_sha12": [
+    "d7a29b4deb4c"
+   ]
+  },
+  {
+   "id": "v1-020",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "016d300ed6f8",
+   "gold_article_sha12": [
+    "f42db524db57"
+   ]
+  },
+  {
+   "id": "v1-021",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "9d35086ae8ea",
+   "gold_article_sha12": [
+    "7307ddbd3dbb"
+   ]
+  },
+  {
+   "id": "v1-022",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e4839d1e7c61",
+   "gold_article_sha12": [
+    "867598e5a7b8"
+   ]
+  },
+  {
+   "id": "v1-024",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "904dde4b7509",
+   "gold_article_sha12": [
+    "8d994e599790"
+   ]
+  },
+  {
+   "id": "v1-025",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e137d4341952",
+   "gold_article_sha12": [
+    "ea1dc3bfe9c4"
+   ]
+  },
+  {
+   "id": "v1-026",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "dd52fd639ffc",
+   "gold_article_sha12": [
+    "423ef33b1ac6"
+   ]
+  },
+  {
+   "id": "v1-027",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "609646baadbe",
+   "gold_article_sha12": [
+    "87b308e0e11f"
+   ]
+  },
+  {
+   "id": "v1-028",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e6d3230afc72",
+   "gold_article_sha12": [
+    "e7c369631346"
+   ]
+  },
+  {
+   "id": "v1-029",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "34d7d3b9eae3",
+   "gold_article_sha12": [
+    "f73e000fd796"
+   ]
+  },
+  {
+   "id": "v1-030",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "a18c89b0ff99",
+   "gold_article_sha12": [
+    "90f1c4fdadfb"
+   ]
+  },
+  {
+   "id": "v1-031",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "ff90c5151a7a",
+   "gold_article_sha12": [
+    "f0d4b70fad5f"
+   ]
+  },
+  {
+   "id": "v1-032",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "914c02b7f8a8",
+   "gold_article_sha12": [
+    "99600c15cc07"
+   ]
+  },
+  {
+   "id": "v1-033",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4e1c58d6692f",
+   "gold_article_sha12": [
+    "eb5c851056b3"
+   ]
+  },
+  {
+   "id": "v1-034",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5705b57e5c57",
+   "gold_article_sha12": [
+    "0c92b2a21ef4"
+   ]
+  },
+  {
+   "id": "v1-035",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "b3eb7dca501a",
+   "gold_article_sha12": [
+    "183a1fe436f8"
+   ]
+  },
+  {
+   "id": "v1-036",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f5e0f59a838d",
+   "gold_article_sha12": [
+    "1ed4abe234eb"
+   ]
+  },
+  {
+   "id": "v1-037",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "867948c195bf",
+   "gold_article_sha12": [
+    "6d4935c4b9f0"
+   ]
+  },
+  {
+   "id": "v1-038",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "ddb9e71b48bd",
+   "gold_article_sha12": [
+    "d11c1550f946"
+   ]
+  },
+  {
+   "id": "v1-039",
+   "category": "fact",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "c2ab530376fb",
+   "gold_article_sha12": [
+    "edd0978b457f"
+   ]
+  },
+  {
+   "id": "v1-040",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5a2cf15f45bf",
+   "gold_article_sha12": [
+    "c4c4ab5cfc25"
+   ]
+  },
+  {
+   "id": "v1-042",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "c713733be330",
+   "gold_article_sha12": [
+    "5a5da7c3ab88"
+   ]
+  },
+  {
+   "id": "v1-043",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "02e6691d1789",
+   "gold_article_sha12": [
+    "7b41de2ecf37"
+   ]
+  },
+  {
+   "id": "v1-044",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e69fbbc44802",
+   "gold_article_sha12": [
+    "8697cb062966"
+   ]
+  },
+  {
+   "id": "v1-046",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e0ff49bedbe3",
+   "gold_article_sha12": [
+    "bfcc6b0067aa"
+   ]
+  },
+  {
+   "id": "v1-047",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5f818cc6ca43",
+   "gold_article_sha12": [
+    "f1b5da62022f"
+   ]
+  },
+  {
+   "id": "v1-048",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4494658bb385",
+   "gold_article_sha12": [
+    "6f2f762dd572"
+   ]
+  },
+  {
+   "id": "v1-049",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f5a55ed67ef8",
+   "gold_article_sha12": [
+    "01464cb8cc29"
+   ]
+  },
+  {
+   "id": "v1-050",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "9a809c0e7439",
+   "gold_article_sha12": [
+    "37cdaceed536"
+   ]
+  },
+  {
+   "id": "v1-051",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "d5476f81491a",
+   "gold_article_sha12": [
+    "8b7182e41180"
+   ]
+  },
+  {
+   "id": "v1-052",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5a8bcca3cb57",
+   "gold_article_sha12": [
+    "1ef721bc08f1"
+   ]
+  },
+  {
+   "id": "v1-053",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "648a975815f2",
+   "gold_article_sha12": [
+    "50aa96183bc9"
+   ]
+  },
+  {
+   "id": "v1-057",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "06129d3128d5",
+   "gold_article_sha12": [
+    "3bc002c9db6c"
+   ]
+  },
+  {
+   "id": "v1-058",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "21843e1a0272",
+   "gold_article_sha12": [
+    "e04fc55a3f65"
+   ]
+  },
+  {
+   "id": "v1-059",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f1b8a52e1285",
+   "gold_article_sha12": [
+    "346bddf16869"
+   ]
+  },
+  {
+   "id": "v1-060",
+   "category": "number_date",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "fb6dadd53245",
+   "gold_article_sha12": [
+    "de1a87c117da"
+   ]
+  },
+  {
+   "id": "v1-062",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "a0f716097bf5",
+   "gold_article_sha12": [
+    "221c71c9a1ad"
+   ]
+  },
+  {
+   "id": "v1-063",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "9eedbbd2d361",
+   "gold_article_sha12": [
+    "519c18a6200d"
+   ]
+  },
+  {
+   "id": "v1-064",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "d563fc8fc688",
+   "gold_article_sha12": [
+    "1976579ce871"
+   ]
+  },
+  {
+   "id": "v1-066",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "aeedc5bf22bb",
+   "gold_article_sha12": [
+    "2502a012eb6d"
+   ]
+  },
+  {
+   "id": "v1-067",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "ba81d9b2b597",
+   "gold_article_sha12": [
+    "8b55f7dd899f"
+   ]
+  },
+  {
+   "id": "v1-068",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "0f80fc881a30",
+   "gold_article_sha12": [
+    "aaa349884568"
+   ]
+  },
+  {
+   "id": "v1-069",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "638d9e5ac967",
+   "gold_article_sha12": [
+    "cc370b2031bd"
+   ]
+  },
+  {
+   "id": "v1-070",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "3b12d6b93034",
+   "gold_article_sha12": [
+    "893904eefb3a"
+   ]
+  },
+  {
+   "id": "v1-072",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "85cce90b30d9",
+   "gold_article_sha12": [
+    "733aabddfc7a"
+   ]
+  },
+  {
+   "id": "v1-073",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "02b2c3402c25",
+   "gold_article_sha12": [
+    "8f0fce692026"
+   ]
+  },
+  {
+   "id": "v1-074",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "57849c9507d4",
+   "gold_article_sha12": [
+    "4ee82e37348d"
+   ]
+  },
+  {
+   "id": "v1-075",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "baa62ae613df",
+   "gold_article_sha12": [
+    "0e529f5b17e4"
+   ]
+  },
+  {
+   "id": "v1-076",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "649991f9ad61",
+   "gold_article_sha12": [
+    "391d433f0856"
+   ]
+  },
+  {
+   "id": "v1-077",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "c939ec365474",
+   "gold_article_sha12": [
+    "07984bc1963c"
+   ]
+  },
+  {
+   "id": "v1-078",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "fbdc4b9c14d1",
+   "gold_article_sha12": [
+    "baae52007a32"
+   ]
+  },
+  {
+   "id": "v1-079",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "43abcb103d88",
+   "gold_article_sha12": [
+    "b9903103d083"
+   ]
+  },
+  {
+   "id": "v1-080",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "acb2f7605ba5",
+   "gold_article_sha12": [
+    "11ead2de29ed"
+   ]
+  },
+  {
+   "id": "v1-081",
+   "category": "needle",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "fe8ebbf02eb4",
+   "gold_article_sha12": [
+    "c5870e29385a"
+   ]
+  },
+  {
+   "id": "v1-082",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "3b55ad12c4f5",
+   "gold_article_sha12": [
+    "f3664d2c9cc8"
+   ]
+  },
+  {
+   "id": "v1-083",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "7a00f08be697",
+   "gold_article_sha12": [
+    "4dda027d92af"
+   ]
+  },
+  {
+   "id": "v1-084",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "8b95d859476a",
+   "gold_article_sha12": [
+    "27f8d54bc64b"
+   ]
+  },
+  {
+   "id": "v1-087",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4e9fec757772",
+   "gold_article_sha12": [
+    "0981f6d18455"
+   ]
+  },
+  {
+   "id": "v1-088",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "b06a66a1f093",
+   "gold_article_sha12": [
+    "180833d963d2"
+   ]
+  },
+  {
+   "id": "v1-089",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5b045eaac40e",
+   "gold_article_sha12": [
+    "9571b234bd90"
+   ]
+  },
+  {
+   "id": "v1-091",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1970s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5b2193d5a49c",
+   "gold_article_sha12": [
+    "dd08310a50e3"
+   ]
+  },
+  {
+   "id": "v1-093",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "a9a2bbf6d66c",
+   "gold_article_sha12": [
+    "dd7685cc7c3e"
+   ]
+  },
+  {
+   "id": "v1-094",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "33326d755685",
+   "gold_article_sha12": [
+    "419ce123cbca"
+   ]
+  },
+  {
+   "id": "v1-095",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "6c85e1ee63f8",
+   "gold_article_sha12": [
+    "37c3bfab790f"
+   ]
+  },
+  {
+   "id": "v1-096",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f6be2f9179db",
+   "gold_article_sha12": [
+    "8d107ea85cef"
+   ]
+  },
+  {
+   "id": "v1-097",
+   "category": "name_variant",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "163f1ee5cced",
+   "gold_article_sha12": [
+    "44f104265db5"
+   ]
+  },
+  {
+   "id": "v1-098",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "7f62d21d5cb2",
+   "gold_article_sha12": [
+    "6314afc56aed"
+   ]
+  },
+  {
+   "id": "v1-099",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "5bde68109f10",
+   "gold_article_sha12": [
+    "31113ea41420"
+   ]
+  },
+  {
+   "id": "v1-101",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "374555fceaa2",
+   "gold_article_sha12": [
+    "f52e555eb048"
+   ]
+  },
+  {
+   "id": "v1-102",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "05eb06813d1c",
+   "gold_article_sha12": [
+    "f02303f96ae9"
+   ]
+  },
+  {
+   "id": "v1-103",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "03394115c8b2",
+   "gold_article_sha12": [
+    "9675eb9f4250"
+   ]
+  },
+  {
+   "id": "v1-104",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "06e0e3d04da9",
+   "gold_article_sha12": [
+    "60733844ad6d"
+   ]
+  },
+  {
+   "id": "v1-105",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "f6936452e215",
+   "gold_article_sha12": [
+    "8418e374f4b0"
+   ]
+  },
+  {
+   "id": "v1-106",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "a2e4fe1d36b2",
+   "gold_article_sha12": [
+    "ae5e678c75c6"
+   ]
+  },
+  {
+   "id": "v1-108",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "f60aa1c6fd36",
+   "gold_article_sha12": [
+    "843e96bcd62d"
+   ]
+  },
+  {
+   "id": "v1-109",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "14d5eaf5244f",
+   "gold_article_sha12": [
+    "d681d7089ffa"
+   ]
+  },
+  {
+   "id": "v1-110",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "18bec24e0811",
+   "gold_article_sha12": [
+    "96a5ff5aa863"
+   ]
+  },
+  {
+   "id": "v1-111",
+   "category": "false_premise",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": true,
+   "question_sha12": "e9ed01b3b10f",
+   "gold_article_sha12": [
+    "457480820220"
+   ]
+  },
+  {
+   "id": "v1-112",
+   "category": "followup",
+   "kb_id": "sunbeam",
+   "decade": "1950s",
+   "length": "medium",
+   "turns": 2,
+   "expect_refusal": false,
+   "question_sha12": "14813ee7038c",
+   "gold_article_sha12": [
+    "da8371681e52"
+   ]
+  },
+  {
+   "id": "v1-113",
+   "category": "followup",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 2,
+   "expect_refusal": false,
+   "question_sha12": "984d39443922",
+   "gold_article_sha12": [
+    "2a7031844d04"
+   ]
+  },
+  {
+   "id": "v1-116",
+   "category": "followup",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 2,
+   "expect_refusal": false,
+   "question_sha12": "f6b7c718191e",
+   "gold_article_sha12": [
+    "e4e23c07d020"
+   ]
+  },
+  {
+   "id": "v1-118",
+   "category": "followup",
+   "kb_id": "sunbeam",
+   "decade": "2020s",
+   "length": "medium",
+   "turns": 2,
+   "expect_refusal": false,
+   "question_sha12": "5c0189bdc3d9",
+   "gold_article_sha12": [
+    "5935a97657a2"
+   ]
+  },
+  {
+   "id": "v1-120",
+   "category": "followup",
+   "kb_id": "sunbeam",
+   "decade": "1960s",
+   "length": "medium",
+   "turns": 2,
+   "expect_refusal": false,
+   "question_sha12": "efe8df883c82",
+   "gold_article_sha12": [
+    "f12670cf6fc7"
+   ]
+  },
+  {
+   "id": "v1-122",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "c12808d8272a",
+   "gold_article_sha12": [
+    "bd315d6db62c"
+   ]
+  },
+  {
+   "id": "v1-123",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "0da2ab5565c4",
+   "gold_article_sha12": [
+    "75c757beebee"
+   ]
+  },
+  {
+   "id": "v1-124",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4e5e79dd290a",
+   "gold_article_sha12": [
+    "5c498c3fd95e"
+   ]
+  },
+  {
+   "id": "v1-125",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "285fc76f5b1c",
+   "gold_article_sha12": [
+    "88615fd372df"
+   ]
+  },
+  {
+   "id": "v1-126",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "fe8d6dd1b379",
+   "gold_article_sha12": [
+    "710a4ecf3f97"
+   ]
+  },
+  {
+   "id": "v1-127",
+   "category": "fact",
+   "kb_id": "youtube",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "b927a943eb23",
+   "gold_article_sha12": [
+    "4327f61184e5"
+   ]
+  },
+  {
+   "id": "v1-128",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "4fb797dd3365",
+   "gold_article_sha12": [
+    "d8d3279eba47"
+   ]
+  },
+  {
+   "id": "v1-129",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "2ade55fdb32c",
+   "gold_article_sha12": [
+    "c9cfe5fb0aba"
+   ]
+  },
+  {
+   "id": "v1-130",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e3471821def9",
+   "gold_article_sha12": [
+    "dd0ee9dbe36e"
+   ]
+  },
+  {
+   "id": "v1-132",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "e55d31da6c51",
+   "gold_article_sha12": [
+    "544098144bd2"
+   ]
+  },
+  {
+   "id": "v1-133",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "5901da9444da",
+   "gold_article_sha12": [
+    "a63e9752968f"
+   ]
+  },
+  {
+   "id": "v1-134",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "90a247c3e39a",
+   "gold_article_sha12": [
+    "0e4509044b04"
+   ]
+  },
+  {
+   "id": "v1-135",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "long",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "1ff77aabf15f",
+   "gold_article_sha12": [
+    "bf945021321f"
+   ]
+  },
+  {
+   "id": "v1-136",
+   "category": "fact",
+   "kb_id": "scm-website",
+   "decade": null,
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "fc701ab145a4",
+   "gold_article_sha12": [
+    "ab894d269458"
+   ]
+  },
+  {
+   "id": "v1-137",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "f0650d8325f4",
+   "gold_article_sha12": [
+    "ff2054d57f9b",
+    "108a96f3974e"
+   ]
+  },
+  {
+   "id": "v1-138",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "19bdf9fc1f4d",
+   "gold_article_sha12": [
+    "903fd9ddcb69",
+    "3c95809da5f3"
+   ]
+  },
+  {
+   "id": "v1-139",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "bd826b91ce65",
+   "gold_article_sha12": [
+    "215c44b01998",
+    "d5e320b8cdaf"
+   ]
+  },
+  {
+   "id": "v1-140",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2000s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "6123a7a2a66e",
+   "gold_article_sha12": [
+    "b4f093117ee3",
+    "c5f8925e1fba"
+   ]
+  },
+  {
+   "id": "v1-141",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "849118b6914c",
+   "gold_article_sha12": [
+    "3f3212fa6975",
+    "4ef09f103c6a"
+   ]
+  },
+  {
+   "id": "v1-144",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "eae8a54f5087",
+   "gold_article_sha12": [
+    "430424a4078f",
+    "ffa4d132499f"
+   ]
+  },
+  {
+   "id": "v1-145",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "06881770ce1a",
+   "gold_article_sha12": [
+    "a2b605188111",
+    "275063b7a2fb"
+   ]
+  },
+  {
+   "id": "v1-146",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "269a5676fae1",
+   "gold_article_sha12": [
+    "86611b87ddf9",
+    "9eaab77537e9"
+   ]
+  },
+  {
+   "id": "v1-147",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "15151738a5d3",
+   "gold_article_sha12": [
+    "fd1301a4d04d",
+    "bdb739f9d6a2"
+   ]
+  },
+  {
+   "id": "v1-148",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "2010s",
+   "length": "short",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "ba53f9639183",
+   "gold_article_sha12": [
+    "c1f4cc2ccf5f",
+    "c5a4404c8b25"
+   ]
+  },
+  {
+   "id": "v1-149",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "020960ed62a2",
+   "gold_article_sha12": [
+    "3786a3cd4db3",
+    "3839fa2939ee"
+   ]
+  },
+  {
+   "id": "v1-150",
+   "category": "multi",
+   "kb_id": "sunbeam",
+   "decade": "1990s",
+   "length": "medium",
+   "turns": 1,
+   "expect_refusal": false,
+   "question_sha12": "6b9660e07e9f",
+   "gold_article_sha12": [
+    "34ee5bdf87ad",
+    "6fac23a1af7c"
+   ]
+  }
+ ]
+}

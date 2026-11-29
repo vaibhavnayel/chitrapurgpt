@@ -57,6 +57,22 @@ To go back to the code defaults (both `xhigh`), delete those two env vars on Ren
 | `CGPT_READER_CONCURRENCY` | `40` | most reader calls in flight at once, for the whole process |
 | `CGPT_INGEST_READER_MODEL` | `claude-haiku-5-5` (thinking off) | adding issues: reading each page, article summaries |
 | `CGPT_INGEST_MODEL` | `claude-sonnet-5-5` (default effort) | adding issues: re-reading pages that fail the check, splitting the issue into articles |
+| `CGPT_RELEVANCE_GATE` | `off` | `jev`: ask Jev (OpenRouter Decisions API) whether each retrieved article can help before a reader reads it (`relevance_gate.py`) |
+| `CGPT_RELEVANCE_THRESHOLD` | `0.08` | keep an article when Jev's probability is at least this (tuned for `typesafe/jev-1.14`) |
+| `CGPT_RELEVANCE_MODEL` | `typesafe/jev-1.14` | the decision model (pin a version: thresholds are per model) |
+| `CGPT_RELEVANCE_AB` | `1` | share of chats in the gate arm when the gate is on, sticky per chat (e.g. `0.5` for an A/B test) |
+| `CGPT_RELEVANCE_TIMEOUT` / `_DEADLINE` / `_CONCURRENCY` / `_MAX_CHARS` | `4` s / `8` s / `16` / `0` (whole article) | per-check timeout (one retry), whole-gate deadline, checks in flight, article characters sent |
+| `CGPT_FUZZY_K`, `CGPT_VECTOR_K`, `CGPT_VECTOR_FETCH_K`, `CGPT_CHUNK_EXTRA` | `5`, `5`, `15`, `2` | retrieval breadth per search query: fuzzy matches, vector MMR picks of the nearest `FETCH_K`, extra articles found by chunks |
+
+**Relevance gate.** With `CGPT_RELEVANCE_GATE=jev`, each search sends every retrieved article with the research
+query to Jev (`typesafe/jev-1.14`, $0.042 per million input tokens, nothing for output) and only articles scoring
+at least `CGPT_RELEVANCE_THRESHOLD` go to the Haiku readers; the readers' own "no relevant information" drop stays.
+It fails open: an article whose check errors or times out (after one retry), or is still unchecked at the
+deadline, is read as before. The key is `CGPT_RELEVANCE_API_KEY`, else `OPENROUTER_API_KEY`, else the OpenRouter
+key in `OPENAI_API_KEY` (production's, used for embeddings). `CGPT_RELEVANCE_AB=0.5` puts half the chats (by a hash
+of the thread id) in the gate arm; each answer's step metadata then has `cgpt_relevance_arm` (`jev` or `control`)
+and each "document analysis" step `cgpt_relevance` (scores, counts, tokens, cost). Benchmark results and the
+rollout plan: eval/README.md and the PR that added it.
 
 **Answer modes.** The chat composer's Answer picker offers Detailed (preselected) and Quick. Detailed is the agent
 exactly as configured above. Quick runs the agent at `CGPT_QUICK_EFFORT`, with one extra prompt line asking for a
